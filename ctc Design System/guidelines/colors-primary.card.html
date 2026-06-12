@@ -1,0 +1,45 @@
+<!-- @dsCard group="Colors" viewport="700x172" name="Primary & accent" subtitle="Royal blue primary, coral-red accent, sky-blue secondary" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface-card); }
+  .row { display: flex; gap: 14px; }
+  .sw { flex: 1; border: var(--bw-rule) solid var(--border-ink); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-hard-sm); }
+  .chip { height: 88px; }
+  .meta { padding: 8px 12px; background: var(--surface-card); }
+  .name { font-family: var(--font-sans); font-weight: 700; font-size: 13px; color: var(--text-strong); }
+  .hex { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+  .tint { display: flex; gap: 6px; margin-top: 12px; }
+  .tinybox { flex: 1; height: 26px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-ink); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw">
+      <div class="chip" style="background: var(--blue-500)"></div>
+      <div class="meta"><div class="name">Primary · Royal</div><div class="hex">#2A2EB5 · --color-primary</div></div>
+    </div>
+    <div class="sw">
+      <div class="chip" style="background: var(--red-500)"></div>
+      <div class="meta"><div class="name">Accent · Coral</div><div class="hex">#F5333F · --color-accent</div></div>
+    </div>
+    <div class="sw">
+      <div class="chip" style="background: var(--cyan-500)"></div>
+      <div class="meta"><div class="name">Secondary · Sky</div><div class="hex">#3DB2E8 · --color-secondary</div></div>
+    </div>
+  </div>
+  <div class="tint">
+    <div class="tinybox" style="background: var(--blue-100)"></div>
+    <div class="tinybox" style="background: var(--blue-500)"></div>
+    <div class="tinybox" style="background: var(--blue-600)"></div>
+    <div class="tinybox" style="background: var(--red-100)"></div>
+    <div class="tinybox" style="background: var(--red-500)"></div>
+    <div class="tinybox" style="background: var(--red-600)"></div>
+    <div class="tinybox" style="background: var(--cyan-500)"></div>
+    <div class="tinybox" style="background: var(--green-500)"></div>
+  </div>
+</body>
+</html>

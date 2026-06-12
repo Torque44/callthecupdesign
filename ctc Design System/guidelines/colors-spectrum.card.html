@@ -1,0 +1,27 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Host-city rainbow" subtitle="The eight vibrant host-city hues" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface-card); }
+  .grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .sw { border: var(--bw-rule) solid var(--border-ink); border-radius: var(--radius-sm); overflow: hidden; }
+  .chip { height: 64px; }
+  .lab { font-family: var(--font-mono); font-size: 10px; padding: 5px 6px; color: var(--text-strong); background: var(--surface-card); text-transform: uppercase; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:var(--blue-500)"></div><div class="lab">Royal</div></div>
+    <div class="sw"><div class="chip" style="background:var(--cyan-500)"></div><div class="lab">Sky</div></div>
+    <div class="sw"><div class="chip" style="background:var(--red-500)"></div><div class="lab">Coral</div></div>
+    <div class="sw"><div class="chip" style="background:var(--green-500)"></div><div class="lab">Green</div></div>
+    <div class="sw"><div class="chip" style="background:var(--yellow-500)"></div><div class="lab">Lime</div></div>
+    <div class="sw"><div class="chip" style="background:var(--violet-500)"></div><div class="lab">Purple</div></div>
+    <div class="sw"><div class="chip" style="background:var(--orange-500)"></div><div class="lab">Orange</div></div>
+    <div class="sw"><div class="chip" style="background:var(--magenta-500)"></div><div class="lab">Pink</div></div>
+  </div>
+</body>
+</html>

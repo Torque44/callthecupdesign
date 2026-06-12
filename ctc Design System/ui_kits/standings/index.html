@@ -1,0 +1,121 @@
+<!-- @dsCard group="Standings" viewport="1280x820" name="Group standings" subtitle="Group table with qualification highlight + group switcher" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MUNDIAL — Standings</title>
+<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="../_shared/app.css" />
+<link rel="stylesheet" href="standings.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../_shared/shim.js"></script>
+<script src="../_shared/data.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { IconButton, Tag, Avatar, TeamCrest } = window.MundialDesignSystem_26db81;
+const D = window.MUN_DATA, T = D.teams;
+const I = ({ n }) => <i data-lucide={n}></i>;
+
+const ROSTERS = {
+  A: ['FRA','USA','SEN','CAN'], B: ['ENG','GER','JPN','MAR'],
+  C: ['MEX','URU','CRO','POR'], D: ['ESP','NED','SEN','JPN'],
+  E: ['BRA','CAN','MAR','USA'], F: ['ARG','CRO','JPN','SEN'],
+  G: ['POR','GER','URU','CAN'], H: ['NED','ESP','FRA','MEX'],
+};
+const STATLINE = [
+  { p:3,w:3,d:0,l:0,gf:7,ga:2,pts:9 },
+  { p:3,w:1,d:1,l:1,gf:4,ga:4,pts:4 },
+  { p:3,w:1,d:0,l:2,gf:3,ga:5,pts:3 },
+  { p:3,w:0,d:1,l:2,gf:2,ga:5,pts:1 },
+];
+function rows(group) {
+  return ROSTERS[group].map((code, i) => ({ team: T[code], ...STATLINE[i] }));
+}
+
+function AppBar() {
+  return (
+    <header className="app-bar">
+      <div className="app-brand"><span className="app-mark"></span><span className="app-word">MUN<b>DIAL</b></span></div>
+      <nav className="app-nav">
+        <a href="#">Today</a><a href="#">Schedule</a><a href="#" className="is-active">Standings</a><a href="#">Bracket</a>
+      </nav>
+      <div className="app-bar__spacer"></div>
+      <div className="app-bar__actions">
+        <IconButton variant="ghost" label="Alerts"><I n="bell" /></IconButton>
+        <Avatar initials="YOU" color="var(--violet-500)" size="sm" />
+      </div>
+    </header>
+  );
+}
+
+function Table({ group }) {
+  const data = rows(group);
+  return (
+    <div className="st-card">
+      <div className="st-card__top"></div>
+      <table className="st-table">
+        <thead>
+          <tr>
+            <th className="st-pos">#</th>
+            <th className="st-team-col">Team</th>
+            <th>P</th><th className="st-hide-sm">W</th><th className="st-hide-sm">D</th><th className="st-hide-sm">L</th>
+            <th className="st-hide-sm">GF</th><th className="st-hide-sm">GA</th><th>GD</th><th>Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((r, i) => {
+            const gd = r.gf - r.ga;
+            const q = i < 2;
+            return (
+              <tr key={i} className={q ? 'st-row--q' : (i === 3 ? 'st-muted' : '')}>
+                <td className="st-pos"><span className="st-pos__badge">{i + 1}</span></td>
+                <td className="st-team-col"><div className="st-team"><TeamCrest code={r.team.code} color={r.team.color} size="sm" /><span className="st-team__name">{r.team.name}</span></div></td>
+                <td>{r.p}</td><td className="st-hide-sm">{r.w}</td><td className="st-hide-sm">{r.d}</td><td className="st-hide-sm">{r.l}</td>
+                <td className="st-hide-sm">{r.gf}</td><td className="st-hide-sm">{r.ga}</td>
+                <td className={gd > 0 ? 'st-gd--pos' : (gd < 0 ? 'st-gd--neg' : '')}>{gd > 0 ? '+' + gd : gd}</td>
+                <td className="st-pts" style={{ fontSize: 18 }}>{r.pts}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function App() {
+  const [group, setGroup] = React.useState('F');
+  React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+  return (
+    <div className="app">
+      <AppBar />
+      <main className="app-main">
+        <div className="app-page-head">
+          <div><div className="app-kick">Group stage · after Matchday 3</div><h1 className="app-title">Standings</h1></div>
+          <Tag variant="soft" dot>Top 2 advance</Tag>
+        </div>
+        <div className="st-groupbar">
+          {Object.keys(ROSTERS).map((g) => (
+            <button key={g} className={'st-chip' + (g === group ? ' is-active' : '')} onClick={() => setGroup(g)}>{g}</button>
+          ))}
+        </div>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 26, textTransform: 'uppercase', letterSpacing: '-0.02em', margin: '0 0 16px' }}>Group {group}</h2>
+        <Table group={group} />
+        <div className="st-legend">
+          <div className="st-legend__item"><span className="st-legend__dot"></span> Qualified for Round of 16</div>
+        </div>
+      </main>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

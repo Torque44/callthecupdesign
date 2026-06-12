@@ -1,0 +1,20 @@
+<!-- @dsCard group="Spacing" viewport="700x160" name="Borders & shadows" subtitle="Soft elevation + hairline borders" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 26px; background: var(--paper-100); display: flex; gap: 26px; align-items: center; font-family: var(--font-sans); }
+  .item { text-align: center; }
+  .box { width: 96px; height: 60px; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .lab { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 12px; }
+</style>
+</head>
+<body>
+  <div class="item"><div class="box" style="box-shadow:var(--shadow-soft-sm)">soft-sm</div><div class="lab">cards, chips</div></div>
+  <div class="item"><div class="box" style="box-shadow:var(--shadow-soft)">soft</div><div class="lab">default card</div></div>
+  <div class="item"><div class="box" style="box-shadow:var(--shadow-soft-lg)">soft-lg</div><div class="lab">hover, overlays</div></div>
+  <div class="item"><div class="box" style="border:1px solid var(--border-subtle);box-shadow:none">hairline</div><div class="lab">1px subtle</div></div>
+</body>
+</html>

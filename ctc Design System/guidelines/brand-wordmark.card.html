@@ -1,0 +1,54 @@
+<!-- @dsCard group="Brand" viewport="700x320" name="Logo & wordmark" subtitle="Name + logomark directions — pick one to roll out" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-page); font-family: var(--font-sans); }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .opt {
+    position: relative; background: var(--surface-card); border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(11,16,51,0.04), 0 10px 26px rgba(11,16,51,0.05);
+    padding: 26px 22px 22px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start;
+  }
+  .tagn { position: absolute; top: 12px; right: 14px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); }
+
+  .lock { display: flex; align-items: center; gap: 11px; }
+  .word { font-family: var(--font-display); font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; color: var(--ink-900); }
+
+  /* mark A — GOLAZO: spark disc */
+  .m { width: 38px; height: 38px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .m-golazo { border-radius: 999px; background: var(--red-500); color: #fff; font-size: 20px; }
+  /* mark B — ONSIDE: royal square + line */
+  .m-onside { border-radius: 11px; background: var(--blue-500); position: relative; overflow: hidden; }
+  .m-onside::after { content: ""; position: absolute; left: 50%; top: -20%; width: 4px; height: 140%; background: var(--cyan-500); transform: translateX(-50%) rotate(32deg); }
+  /* mark C — TIFO: mosaic */
+  .m-tifo { border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .m-tifo span { display: block; }
+
+  .desc { font-size: 13px; line-height: 1.45; color: var(--text-muted); margin: 0; }
+  .desc b { color: var(--text-strong); font-weight: 600; }
+  .accent-a { color: var(--red-500); } .accent-b { color: var(--blue-500); } .accent-c { color: var(--teal-600); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="opt">
+      <span class="tagn">Option A</span>
+      <div class="lock"><span class="m m-golazo">✦</span><span class="word">Golazo</span></div>
+      <p class="desc"><b class="accent-a">Celebration energy.</b> Spanish for a stunning goal — warm, multicultural, perfect for a USA · Canada · México tournament.</p>
+    </div>
+    <div class="opt">
+      <span class="tagn">Option B</span>
+      <div class="lock"><span class="m m-onside"></span><span class="word">Onside</span></div>
+      <p class="desc"><b class="accent-b">Sharp & clever.</b> A football term that doubles as “you called it right.” Confident, modern, prediction-first.</p>
+    </div>
+    <div class="opt">
+      <span class="tagn">Option C</span>
+      <div class="lock"><span class="m m-tifo"><span style="background:var(--red-500)"></span><span style="background:var(--cyan-500)"></span><span style="background:var(--yellow-500)"></span><span style="background:var(--blue-500)"></span></span><span class="word">Tifo</span></div>
+      <p class="desc"><b class="accent-c">Fan culture.</b> The giant crowd mosaics in the stands — a nod to the collective, the crowd’s bracket.</p>
+    </div>
+  </div>
+</body>
+</html>

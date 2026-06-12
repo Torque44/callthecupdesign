@@ -1,0 +1,235 @@
+<!-- @dsCard group="Marketing" viewport="1280x860" name="Homepage — predict the road" subtitle="Hero + interactive prediction bracket map" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MUNDIAL — Predict the road</title>
+<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="marketing.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7/css/flag-icons.min.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../_shared/shim.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="image-slot.js"></script>
+<script src="BracketMap.jsx" type="text/babel"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { Button, IconButton, Tag, MatchCard, TeamCrest, FlagCrest } = window.MundialDesignSystem_26db81;
+const D = window.MUN_DATA;
+const I = ({ n }) => <i data-lucide={n}></i>;
+
+function Nav() {
+  return (
+    <nav className="mk-nav">
+      <div className="mk-brand">
+        <span className="mk-mark"></span>
+        <span className="mk-word">MUN<b>DIAL</b></span>
+      </div>
+      <div className="mk-navlinks">
+        <a href="#bracket">Bracket</a>
+        <a href="#matches">Matches</a>
+        <a href="#">Schedule</a>
+        <a href="#">Standings</a>
+        <a href="#">Leaderboard</a>
+      </div>
+      <div className="mk-navactions">
+        <IconButton variant="ghost" label="Search"><I n="search" /></IconButton>
+        <Button variant="outline" size="sm">Sign in</Button>
+        <Button variant="solid" size="sm" iconRight={<I n="arrow-right" />}>Make picks</Button>
+      </div>
+    </nav>
+  );
+}
+
+function Ticker() {
+  const rows = D.fixtures.slice(0, 4);
+  return (
+    <div className="mk-ticker">
+      <div className="mk-ticker__head">
+        <span className="mk-ticker__title">Matchday 52 · Live</span>
+        <Tag variant="solid" color="var(--red-500)" dot>3 Live</Tag>
+      </div>
+      <div className="mk-ticker__list">
+        {rows.map((f) => (
+          <div className="mk-ticker__row" key={f.id}>
+            <div className="mk-ticker__teams">
+              <span className="mk-ticker__code">{f.home.code}</span>
+              <span style={{ color: 'var(--text-faint)' }}>v</span>
+              <span className="mk-ticker__code">{f.away.code}</span>
+            </div>
+            {f.status === 'upcoming'
+              ? <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)' }}>{f.time}</span>
+              : <span className="mk-ticker__sc">{f.home.score}–{f.away.score}{f.status === 'live' && <span style={{ color: 'var(--red-500)', fontSize: 11, marginLeft: 6 }}>{f.minute}</span>}</span>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <header className="mk-hero">
+      <div className="mk-globe"></div>
+      <div className="mk-hero__halftone mun-halftone--light"></div>
+      <div className="mk-year">26</div>
+      <div className="mk-hero__inner">
+        <div className="mk-hero__left">
+          <div className="mk-stamps">
+            <span className="mk-stamp mk-stamp--fill">World Cup · 2026</span>
+            <span className="mk-stamp">USA · Canada · México</span>
+            <span className="mk-stamp mk-stamp--live"><span className="d"></span>3 Live</span>
+          </div>
+          <h1>Predict<br/>the <span className="hl">road</span><br/>to <span className="hl2">'26</span></h1>
+          <p className="mk-hero__sub">48 nations. 104 matches. 16 cities. One bracket — and you call every result.</p>
+          <div className="mk-hero__cta">
+            <Button variant="accent" size="lg" iconRight={<I n="arrow-right" />}>Build your bracket</Button>
+            <Button variant="outline" size="lg" style={{ color: '#fff', borderColor: '#fff' }}>How scoring works</Button>
+          </div>
+          <div className="mk-hosts"><span>Kickoff</span><b>Jun 11</b><span className="mk-hosts__dot"></span><b>16 host cities</b><span className="mk-hosts__dot"></span><b>1 trophy</b></div>
+        </div>
+        <div className="mk-collage">
+          <div className="mk-tile mk-tile--w2 mk-tile--h2" style={{ background: 'var(--blue-600)' }}><div className="pat mun-rings"></div><img src="../../assets/trophy.svg" alt="Trophy" /></div>
+          <div className="mk-tile" style={{ background: 'var(--red-500)' }}><span className="mk-tile__glyph" style={{ color: '#fff' }}>♥</span></div>
+          <div className="mk-tile mk-tile--h2" style={{ background: 'var(--cyan-500)' }}><div className="pat mun-dotgrid"></div><img src="../../assets/ball.svg" alt="Ball" /></div>
+          <div className="mk-tile" style={{ background: 'var(--teal-500)' }}><span className="mk-tile__glyph">★</span></div>
+          <div className="mk-tile" style={{ background: 'var(--green-500)' }}><FlagCrest iso="br" code="BRA" size="lg" /></div>
+          <div className="mk-tile" style={{ background: 'var(--violet-500)' }}><FlagCrest iso="ar" code="ARG" size="lg" /></div>
+          <div className="mk-tile mk-tile--w2" style={{ background: 'var(--red-500)' }}><span className="mk-tile__26">26</span></div>
+          <div className="mk-tile" style={{ background: 'var(--orange-500)' }}><div className="pat mun-zigzag"></div></div>
+          <div className="mk-tile" style={{ background: 'var(--magenta-500)' }}><FlagCrest iso="mx" code="MEX" size="lg" /></div>
+          <div className="mk-tile" style={{ background: 'var(--cyan-600)' }}><div className="pat mun-xgrid"></div></div>
+          <div className="mk-tile" style={{ background: 'var(--green-600)' }}><div className="pat mun-checker"></div><img src="../../assets/ball.svg" alt="Ball" style={{ width: '58%', height: '58%' }} /></div>
+          <div className="mk-tile" style={{ background: 'var(--violet-500)' }}><div className="pat mun-diamonds"></div></div>
+        </div>
+      </div>
+      <div className="mk-hero__spectrum"></div>
+      <div className="mk-marquee">
+        <div className="mk-marquee__track">
+          {[0, 1].map((k) => (
+            <div className="mk-marquee__item" key={k}>
+              {['New York', 'Los Angeles', 'México City', 'Toronto', 'Dallas', 'Miami', 'Seattle', 'Vancouver', 'Guadalajara', 'Atlanta', 'Boston', 'Houston'].map((c) => <span key={c}>{c}</span>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function BracketSection() {
+  return (
+    <section className="mk-section mk-section--alt" id="bracket">
+      <div className="mk-container">
+        <div className="mk-head">
+          <div>
+            <div className="mk-kick">The prediction map</div>
+            <h2>Build your bracket</h2>
+          </div>
+          <Button variant="ink" iconRight={<I n="lock" />}>Lock in picks</Button>
+        </div>
+        <p style={{ maxWidth: '60ch', marginTop: -16, marginBottom: 36, color: 'var(--text-muted)', fontSize: 17 }}>
+          Tap a team to send them through. Every pick reshapes the road to the final — and your score.
+        </p>
+        {React.createElement(window.BracketMap)}
+      </div>
+    </section>
+  );
+}
+
+function TrophyBand() {
+  const qualified = ['ar', 'br', 'fr', 'es', 'gb-eng', 'pt', 'nl', 'mx'];
+  return (
+    <section className="mk-trophy">
+      <div className="mk-trophy__halftone mun-halftone--light"></div>
+      <div className="mk-container mk-trophy__inner">
+        <div className="mk-trophy__art">
+          <img src="../../assets/trophy.svg" alt="The trophy" />
+        </div>
+        <div className="mk-trophy__body">
+          <div className="mk-kick" style={{ color: 'var(--cyan-500)' }}>The prize</div>
+          <h2 style={{ color: '#fff' }}>Road to the trophy</h2>
+          <p style={{ color: 'var(--ink-200)', fontSize: 17, maxWidth: '46ch', margin: '8px 0 22px' }}>
+            Eight nations still standing. Pick who lifts it — and bank the points if your call holds to the final whistle.
+          </p>
+          <div className="mk-trophy__flags">
+            {qualified.map((iso) => <FlagCrest key={iso} iso={iso} size="md" />)}
+          </div>
+        </div>
+      </div>
+      <div className="mun-spectrum-rule" style={{ borderRadius: 0, height: 6 }}></div>
+    </section>
+  );
+}
+
+function Matches() {
+  return (
+    <section className="mk-section" id="matches">
+      <div className="mk-container">
+        <div className="mk-head">
+          <div>
+            <div className="mk-kick">Today's fixtures</div>
+            <h2>On the pitch now</h2>
+          </div>
+          <Button variant="outline" iconRight={<I n="arrow-right" />}>Full schedule</Button>
+        </div>
+        <div className="mk-grid3">
+          {D.fixtures.slice(0, 3).map((f) => (
+            <MatchCard key={f.id} meta={f.meta} status={f.status} minute={f.minute} time={f.time}
+              home={f.home} away={f.away} interactive />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Stats() {
+  const s = [['48', 'Nations'], ['104', 'Matches'], ['16', 'Host cities'], ['2.1M', 'Brackets built']];
+  return (
+    <section className="mk-stats">
+      <div className="mk-stats__inner">
+        {s.map(([n, l]) => (
+          <div className="mk-stat" key={l}><div className="mk-stat__n">{n}</div><div className="mk-stat__l">{l}</div></div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="mk-footer">
+      <div className="mk-footer__inner">
+        <div className="mk-brand">
+          <span className="mk-mark"></span>
+          <span className="mk-word" style={{ fontSize: 20 }}>MUN<b>DIAL</b></span>
+        </div>
+        <div className="mk-footer__links">
+          <a href="#">Bracket</a><a href="#">Schedule</a><a href="#">Standings</a><a href="#">Scoring</a><a href="#">About</a>
+        </div>
+        <div className="mk-foot-note">Original concept · not affiliated with FIFA</div>
+      </div>
+    </footer>
+  );
+}
+
+function App() {
+  React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+  return (
+    <div className="mk-page">
+      <Nav /><Hero /><BracketSection /><TrophyBand /><Matches /><Stats /><Footer />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

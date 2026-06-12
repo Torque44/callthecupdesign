@@ -1,0 +1,13 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MUNDIAL ball mark">
+  <defs>
+    <linearGradient id="mun-spectrum" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E5BFF"></stop>
+      <stop offset="0.22" stop-color="#7A3CF0"></stop>
+      <stop offset="0.42" stop-color="#FF2E7E"></stop>
+      <stop offset="0.62" stop-color="#FF6A1A"></stop>
+      <stop offset="0.8" stop-color="#FFC400"></stop>
+      <stop offset="1" stop-color="#00B368"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="50" fill="url(#mun-spectrum)" stroke="#0C0D12" stroke-width="7"></circle>
+</svg>

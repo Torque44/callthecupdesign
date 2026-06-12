@@ -1,0 +1,55 @@
+<!-- @dsCard group="Components" viewport="700x470" name="Match — crests, flags, fixtures, predictions" subtitle="TeamCrest · FlagCrest · MatchCard · PredictionBar" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7/css/flag-icons.min.css" />
+<link rel="stylesheet" href="../../styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; padding: 22px; background: var(--surface-page); }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .crests { display: flex; gap: 10px; align-items: center; grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { TeamCrest, FlagCrest, MatchCard, PredictionBar, Card } = window.MundialDesignSystem_26db81;
+  function Demo() {
+    return (
+      <div className="wrap">
+        <div className="crests">
+          <TeamCrest code="ARG" color="var(--cyan-500)" size="lg" />
+          <TeamCrest code="BRA" color="var(--yellow-500)" size="lg" />
+          <TeamCrest code="MEX" color="var(--green-500)" size="md" />
+          <TeamCrest code="USA" color="var(--blue-500)" size="md" />
+          <TeamCrest code="FRA" color="var(--violet-500)" size="sm" />
+          <TeamCrest code="ESP" color="var(--red-500)" size="sm" />
+          <span style={{width:1,height:34,background:'var(--ink-200)',margin:'0 4px'}}></span>
+          <FlagCrest iso="ar" code="ARG" size="lg" />
+          <FlagCrest iso="br" code="BRA" size="md" />
+          <FlagCrest iso="mx" code="MEX" size="md" />
+          <FlagCrest iso="gb-eng" code="ENG" size="sm" />
+        </div>
+        <MatchCard meta="Group F · MetLife" status="live" minute="67'"
+          home={{code:'ARG',name:'Argentina',color:'var(--cyan-500)',score:2}}
+          away={{code:'BRA',name:'Brazil',color:'var(--yellow-500)',score:1}} interactive />
+        <MatchCard meta="Group C · Estadio Azteca" status="upcoming" time="19:00 ET"
+          home={{code:'MEX',name:'Mexico',color:'var(--green-500)'}}
+          away={{code:'USA',name:'United States',color:'var(--blue-500)'}} interactive />
+        <Card padded={true} style={{gridColumn:'1 / -1'}}>
+          <div className="mun-kicker" style={{marginBottom:10}}>Crowd prediction · ARG vs BRA</div>
+          <PredictionBar home={58} draw={24} away={18} homeLabel="ARG" awayLabel="BRA"
+            homeColor="var(--cyan-500)" awayColor="var(--yellow-500)" />
+        </Card>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>

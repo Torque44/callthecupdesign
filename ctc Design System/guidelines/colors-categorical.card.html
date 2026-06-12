@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" viewport="700x140" name="Categorical / group scale" subtitle="Ordered hues for groups A–H & charts" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface-card); }
+  .grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .g { border: var(--bw-rule) solid var(--border-ink); border-radius: var(--radius-sm); overflow: hidden; text-align: center; }
+  .chip { height: 48px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 20px; color: #fff; }
+  .chip.dark { color: var(--ink-900); }
+  .lab { font-family: var(--font-mono); font-size: 10px; padding: 5px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="g"><div class="chip" style="background:var(--cat-1)">A</div><div class="lab">cat-1</div></div>
+    <div class="g"><div class="chip" style="background:var(--cat-2)">B</div><div class="lab">cat-2</div></div>
+    <div class="g"><div class="chip" style="background:var(--cat-3)">C</div><div class="lab">cat-3</div></div>
+    <div class="g"><div class="chip" style="background:var(--cat-4)">D</div><div class="lab">cat-4</div></div>
+    <div class="g"><div class="chip" style="background:var(--cat-5)">E</div><div class="lab">cat-5</div></div>
+    <div class="g"><div class="chip" style="background:var(--cat-6)">F</div><div class="lab">cat-6</div></div>
+    <div class="g"><div class="chip dark" style="background:var(--cat-7)">G</div><div class="lab">cat-7</div></div>
+    <div class="g"><div class="chip" style="background:var(--cat-8)">H</div><div class="lab">cat-8</div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!-- @dsCard group="Match Center" viewport="1280x920" name="Live match center" subtitle="Scoreboard + overview / lineups / stats / predictions" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MUNDIAL — Match Center</title>
+<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="../_shared/app.css" />
+<link rel="stylesheet" href="match_center.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../_shared/shim.js"></script>
+<script src="../_shared/data.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { IconButton, Tag, Tabs, Avatar, TeamCrest, Card, PredictionBar } = window.MundialDesignSystem_26db81;
+const D = window.MUN_DATA;
+const I = ({ n }) => <i data-lucide={n}></i>;
+const H = D.teams.ARG, A = D.teams.BRA;
+
+const EVENTS = [
+  { min: "67'", type: 'goal', team: 'ARG', txt: 'GOAL — Martínez', sub: 'Assist · Fernández' },
+  { min: "54'", type: 'card', team: 'BRA', txt: 'Yellow — Casemiro', sub: 'Tactical foul' },
+  { min: "39'", type: 'goal', team: 'BRA', txt: 'GOAL — Rodrygo', sub: 'Counter-attack' },
+  { min: "12'", type: 'goal', team: 'ARG', txt: 'GOAL — Álvarez', sub: 'Header from corner' },
+];
+const STATS = [
+  { label: 'Possession', h: 58, a: 42, hv: '58%', av: '42%' },
+  { label: 'Shots on target', h: 6, a: 4, hv: '6', av: '4' },
+  { label: 'Expected goals', h: 2.3, a: 1.4, hv: '2.3', av: '1.4' },
+  { label: 'Corners', h: 7, a: 3, hv: '7', av: '3' },
+];
+const LINEUP_H = [['1','E. Martínez'],['4','Molina'],['13','Romero'],['19','Otamendi'],['3','Tagliafico'],['7','De Paul'],['5','Fernández'],['20','Mac Allister'],['11','Di María'],['10','Messi'],['9','Álvarez']];
+const LINEUP_A = [['23','Alisson'],['2','Danilo'],['3','Marquinhos'],['4','G. Magalhães'],['6','Wendell'],['5','Casemiro'],['8','Guimarães'],['10','Rodrygo'],['7','Raphinha'],['11','Vinícius'],['9','Endrick']];
+
+function AppBar() {
+  return (
+    <header className="app-bar">
+      <div className="app-brand"><span className="app-mark"></span><span className="app-word">MUN<b>DIAL</b></span></div>
+      <nav className="app-nav">
+        <a href="#" className="is-active">Today</a><a href="#">Schedule</a><a href="#">Standings</a><a href="#">Bracket</a>
+      </nav>
+      <div className="app-bar__spacer"></div>
+      <div className="app-bar__actions">
+        <IconButton variant="ghost" label="Alerts"><I n="bell" /></IconButton>
+        <Avatar initials="YOU" color="var(--violet-500)" size="sm" />
+      </div>
+    </header>
+  );
+}
+
+function Scoreboard() {
+  return (
+    <div className="mc-scoreboard">
+      <div className="mc-scoreboard__halftone mun-halftone--light"></div>
+      <div className="mc-sb-inner">
+        <div className="mc-sb-meta"><span>Group F</span><span>·</span><span>MetLife Stadium</span><span>·</span><span>Matchday 52</span></div>
+        <div className="mc-sb-grid">
+          <div className="mc-sb-team">
+            <TeamCrest code={H.code} color={H.color} className="mc-crest-xl" />
+            <div><div className="mc-sb-team__name">{H.name}</div></div>
+          </div>
+          <div className="mc-sb-center">
+            <div className="mc-sb-score">2<span className="dash">–</span>1</div>
+            <div className="mc-sb-min"><span className="dot"></span>LIVE 67'</div>
+          </div>
+          <div className="mc-sb-team">
+            <TeamCrest code={A.code} color={A.color} className="mc-crest-xl" />
+            <div><div className="mc-sb-team__name">{A.name}</div></div>
+          </div>
+        </div>
+      </div>
+      <div className="mc-scoreboard__spectrum"></div>
+    </div>
+  );
+}
+
+function EventIcon({ type, team }) {
+  const color = team === 'ARG' ? H.color : A.color;
+  if (type === 'goal') return <span className="mc-event__icon" style={{ background: color }}><I n="circle-dot" /></span>;
+  return <span className="mc-event__icon" style={{ background: 'var(--gold-500)' }}><I n="square" /></span>;
+}
+
+function Overview() {
+  return (
+    <div className="mc-panel">
+      <Card padded={true}>
+        <h3 className="mc-col-title">Match events</h3>
+        {EVENTS.map((e, i) => (
+          <div className="mc-event" key={i}>
+            <span className="mc-event__min">{e.min}</span>
+            <EventIcon type={e.type} team={e.team} />
+            <div className="mc-event__body"><div className="mc-event__txt">{e.txt}</div><div className="mc-event__sub">{e.sub}</div></div>
+          </div>
+        ))}
+      </Card>
+      <Card spectrum padded={true}>
+        <h3 className="mc-col-title" style={{ color: 'var(--blue-500)' }}>Win prediction · crowd</h3>
+        <PredictionBar home={58} draw={24} away={18} homeLabel="ARG" awayLabel="BRA" homeColor={H.color} awayColor={A.color} />
+        <div style={{ marginTop: 18, fontSize: 14, color: 'var(--text-muted)' }}>
+          <strong style={{ color: 'var(--text-strong)' }}>1.9M</strong> brackets have Argentina advancing.
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function Stats() {
+  return (
+    <Card padded={true}>
+      <h3 className="mc-col-title" style={{ color: 'var(--green-600)' }}>Team stats</h3>
+      {STATS.map((s) => (
+        <div className="mc-stat" key={s.label}>
+          <div className="mc-stat__row"><span>{s.hv}</span><span className="mc-stat__label">{s.label}</span><span>{s.av}</span></div>
+          <div className="mc-stat__bar">
+            <div className="mc-stat__h" style={{ width: (s.h / (s.h + s.a) * 100) + '%', background: H.color }}></div>
+            <div className="mc-stat__a" style={{ width: (s.a / (s.h + s.a) * 100) + '%', background: A.color }}></div>
+          </div>
+        </div>
+      ))}
+    </Card>
+  );
+}
+
+function Lineups() {
+  const Col = ({ team, code, color, list, formation }) => (
+    <div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+        <TeamCrest code={code} color={color} size="md" />
+        <div><div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 17 }}>{team}</div><div className="mc-form-tag" style={{ margin: 0 }}>{formation}</div></div>
+      </div>
+      {list.map(([num, name]) => (
+        <div className="mc-player" key={num + name}><span className="mc-player__num">{num}</span><span className="mc-player__name">{name}</span></div>
+      ))}
+    </div>
+  );
+  return (
+    <Card padded={true}>
+      <div className="mc-lineups">
+        <Col team="Argentina" code="ARG" color={H.color} list={LINEUP_H} formation="4-3-3" />
+        <Col team="Brazil" code="BRA" color={A.color} list={LINEUP_A} formation="4-2-3-1" />
+      </div>
+    </Card>
+  );
+}
+
+function App() {
+  const [tab, setTab] = React.useState('overview');
+  React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+  return (
+    <div className="app">
+      <AppBar />
+      <Scoreboard />
+      <div className="mc-body">
+        <div className="mc-tabs-row">
+          <Tabs value={tab} onChange={setTab} items={[
+            { value: 'overview', label: 'Overview' }, { value: 'stats', label: 'Stats' },
+            { value: 'lineups', label: 'Lineups' }]} />
+        </div>
+        {tab === 'overview' && <Overview />}
+        {tab === 'stats' && <Stats />}
+        {tab === 'lineups' && <Lineups />}
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

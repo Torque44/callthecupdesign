@@ -1,0 +1,37 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Neutrals" subtitle="Navy ink scale + clean white surfaces" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface-card); font-family: var(--font-sans); }
+  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-soft-sm); }
+  .cell { height: 56px; display: flex; align-items: flex-end; }
+  .t { font-family: var(--font-mono); font-size: 9px; padding: 3px 4px; }
+  .row2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .pp { height: 44px; border: 1px solid var(--border-subtle); border-radius: 10px; display: flex; align-items: flex-end; }
+  .t2 { font-family: var(--font-mono); font-size: 10px; padding: 5px 8px; color: var(--text-strong); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="cell" style="background:var(--ink-900)"><span class="t" style="color:#fff">900</span></div>
+    <div class="cell" style="background:var(--ink-800)"><span class="t" style="color:#fff">800</span></div>
+    <div class="cell" style="background:var(--ink-700)"><span class="t" style="color:#fff">700</span></div>
+    <div class="cell" style="background:var(--ink-600)"><span class="t" style="color:#fff">600</span></div>
+    <div class="cell" style="background:var(--ink-500)"><span class="t" style="color:#fff">500</span></div>
+    <div class="cell" style="background:var(--ink-400)"><span class="t" style="color:#fff">400</span></div>
+    <div class="cell" style="background:var(--ink-300)"><span class="t">300</span></div>
+    <div class="cell" style="background:var(--ink-200)"><span class="t">200</span></div>
+    <div class="cell" style="background:var(--ink-100)"><span class="t">100</span></div>
+    <div class="cell" style="background:var(--ink-050)"><span class="t">050</span></div>
+  </div>
+  <div class="row2">
+    <div class="pp" style="background:var(--paper-0)"><span class="t2">White · card</span></div>
+    <div class="pp" style="background:var(--paper-50)"><span class="t2">White · page</span></div>
+    <div class="pp" style="background:var(--paper-100)"><span class="t2">Gray-50</span></div>
+    <div class="pp" style="background:var(--paper-200)"><span class="t2">Gray-100</span></div>
+  </div>
+</body>
+</html>

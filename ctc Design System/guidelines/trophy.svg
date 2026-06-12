@@ -1,0 +1,24 @@
+<svg width="200" height="220" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MUNDIAL trophy mark">
+  <defs>
+    <linearGradient id="mun-gold" x1="0" y1="0" x2="0" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD740"></stop>
+      <stop offset="1" stop-color="#E0A400"></stop>
+    </linearGradient>
+  </defs>
+  <g stroke="#0C0D12" stroke-width="6" stroke-linejoin="round">
+    
+    <rect x="60" y="196" width="80" height="16" rx="3" fill="#0C0D12"></rect>
+    <rect x="72" y="176" width="56" height="22" rx="3" fill="url(#mun-gold)"></rect>
+    
+    <rect x="92" y="146" width="16" height="34" fill="url(#mun-gold)"></rect>
+    
+    <path d="M52 56 C24 60 24 112 64 120" fill="none"></path>
+    <path d="M148 56 C176 60 176 112 136 120" fill="none"></path>
+    
+    <path d="M48 48 H152 V78 C152 118 128 150 100 150 C72 150 48 118 48 78 Z" fill="url(#mun-gold)"></path>
+    
+    <rect x="44" y="36" width="112" height="16" rx="4" fill="url(#mun-gold)"></rect>
+  </g>
+  
+  <path d="M100 76 l7.6 15.4 17 2.5 -12.3 12 2.9 16.9 -15.2 -8 -15.2 8 2.9 -16.9 -12.3 -12 17 -2.5 Z" fill="#0C0D12"></path>
+</svg>

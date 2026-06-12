@@ -1,0 +1,27 @@
+<!-- @dsCard group="Type" viewport="700x180" name="Score numerics" subtitle="Tabular Archivo Black for scorelines" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 22px; background: var(--ink-900); display: flex; align-items: center; gap: 30px; }
+  .score { font-family: var(--font-display); font-weight: 900; font-variant-numeric: tabular-nums lining-nums; line-height: 1; color: #fff; }
+  .big { font-size: 84px; letter-spacing: -0.02em; }
+  .dash { color: var(--ink-400); }
+  .min { font-family: var(--font-mono); font-size: 13px; color: var(--cyan-500); letter-spacing: 0.1em; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  .tag { font-family: var(--font-mono); font-size: 10px; color: var(--ink-400); letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+  <div class="col">
+    <span class="min">● LIVE 67'</span>
+    <div class="score big">2 <span class="dash">–</span> 1</div>
+  </div>
+  <div class="col">
+    <span class="tag">TABULAR · LINING · ARCHIVO 900</span>
+    <div class="score" style="font-size:32px">0 <span class="dash">:</span> 0 &nbsp; 3 <span class="dash">:</span> 2 &nbsp; 11 <span class="dash">:</span> 0</div>
+  </div>
+</body>
+</html>

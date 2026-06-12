@@ -1,0 +1,22 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="Geometric pattern tiles" subtitle="Collage motifs — crosses, diamonds, checker, rings, zigzag" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface-card); display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .tile { height: 120px; border: var(--bw-rule) solid var(--border-ink); border-radius: var(--radius-md); overflow: hidden; position: relative; }
+  .pat { position: absolute; inset: 0; }
+  .lab { position: absolute; left: 7px; bottom: 7px; font-family: var(--font-mono); font-size: 9px; background: var(--ink-900); color: #fff; padding: 3px 6px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <div class="tile" style="background:var(--blue-500)"><div class="pat mun-xgrid"></div><span class="lab">xgrid</span></div>
+  <div class="tile" style="background:var(--red-500)"><div class="pat mun-diamonds"></div><span class="lab">diamonds</span></div>
+  <div class="tile" style="background:var(--green-500)"><div class="pat mun-checker"></div><span class="lab">checker</span></div>
+  <div class="tile" style="background:var(--violet-500)"><div class="pat mun-rings"></div><span class="lab">rings</span></div>
+  <div class="tile" style="background:var(--orange-500)"><div class="pat mun-zigzag"></div><span class="lab">zigzag</span></div>
+  <div class="tile" style="background:var(--cyan-500)"><div class="pat mun-dotgrid"></div><span class="lab">dotgrid</span></div>
+</body>
+</html>

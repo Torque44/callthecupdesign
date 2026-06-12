@@ -1,0 +1,20 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MUNDIAL match ball mark">
+  <circle cx="100" cy="100" r="88" fill="#FFFFFF" stroke="#0C0D12" stroke-width="6"></circle>
+  <g fill="#0C0D12">
+    
+    <path d="M100 64 l28 20 -10.7 33 H82.7 L72 84 Z"></path>
+  </g>
+  <g fill="none" stroke="#0C0D12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    
+    <path d="M100 64 L100 30"></path>
+    <path d="M128 84 L160 70"></path>
+    <path d="M117.3 117 L138 146"></path>
+    <path d="M82.7 117 L62 146"></path>
+    <path d="M72 84 L40 70"></path>
+    
+    <path d="M160 70 L173 104 M160 70 L150 44"></path>
+    <path d="M138 146 L160 70 M138 146 L104 158"></path>
+    <path d="M62 146 L104 158 M62 146 L40 70"></path>
+    <path d="M40 70 L27 104 M40 70 L50 44"></path>
+  </g>
+</svg>

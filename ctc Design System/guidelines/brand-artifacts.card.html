@@ -1,0 +1,24 @@
+<!-- @dsCard group="Brand" viewport="700x250" name="Artifacts & official assets" subtitle="Original ball mark + drop-in slots for your licensed assets" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<script src="image-slot.js"></script>
+<style>
+  body { margin: 0; padding: 22px; background: var(--surface-page); font-family: var(--font-sans); display: flex; gap: 16px; }
+  .tile { flex: 1; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: var(--shadow-soft); overflow: hidden; display: flex; flex-direction: column; }
+  .art { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px; min-height: 150px; }
+  .art img { height: 130px; }
+  .art--ink { background: var(--ink-900); }
+  .art--tint { background: var(--cyan-100); }
+  .lab { font-family: var(--font-sans); font-size: 12px; font-weight: 500; padding: 11px 14px; border-top: 1px solid var(--border-subtle); color: var(--text-muted); }
+  image-slot { width: 130px; height: 130px; }
+</style>
+</head>
+<body>
+  <div class="tile"><div class="art art--tint"><img src="ball.svg" alt="Ball" /></div><div class="lab">Original ball mark · <code>ball.svg</code></div></div>
+  <div class="tile"><div class="art"><image-slot id="art-emblem" shape="rect" fit="contain" placeholder="Drop official emblem"></image-slot></div><div class="lab">Official emblem — your licensed file</div></div>
+  <div class="tile"><div class="art art--ink"><image-slot id="art-trophy" shape="rect" fit="contain" placeholder="Drop official trophy"></image-slot></div><div class="lab">Official trophy — your licensed file</div></div>
+</body>
+</html>

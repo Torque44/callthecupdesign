@@ -1,0 +1,92 @@
+<!-- @dsCard group="Components" viewport="700x430" name="Forms — input, select, switch" subtitle="Input · Select · Switch" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; padding: 30px; background: var(--surface-page); font-family: var(--font-sans); }
+  .panel {
+    max-width: 580px; margin: 0 auto; background: var(--surface-card);
+    border: 1px solid var(--border-subtle); border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(11,16,51,0.04), 0 12px 32px rgba(11,16,51,0.06);
+    overflow: hidden;
+  }
+  .panel__body { padding: 30px 32px 30px; }
+  .panel__title { font-family: var(--font-sans); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: var(--text-strong); margin: 0; }
+  .panel__sub { font-size: 14px; color: var(--text-muted); margin: 5px 0 26px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+  .fields > .span2 { grid-column: 1 / -1; }
+  .divider { height: 1px; background: var(--border-subtle); margin: 26px 0; border: none; }
+  .toggles { display: flex; flex-direction: column; gap: 2px; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; }
+  .toggle-row + .toggle-row { border-top: 1px solid var(--border-subtle); }
+  .toggle-row__text .t { font-weight: 600; font-size: 15px; color: var(--text-strong); }
+  .toggle-row__text .d { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Input, Select, Switch, Button } = window.MundialDesignSystem_26db81;
+  const I = ({ n }) => <i data-lucide={n}></i>;
+
+  function ToggleRow({ title, desc, ...rest }) {
+    return (
+      <div className="toggle-row">
+        <div className="toggle-row__text"><div className="t">{title}</div><div className="d">{desc}</div></div>
+        <Switch {...rest} />
+      </div>
+    );
+  }
+
+  function Demo() {
+    const [alerts, setAlerts] = React.useState(true);
+    const [pub, setPub] = React.useState(false);
+    React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+    return (
+      <div className="panel">
+        <div className="panel__body">
+          <h3 className="panel__title">Your bracket profile</h3>
+          <p className="panel__sub">How you show up on the global leaderboard.</p>
+
+          <div className="fields">
+            <Input label="Display name" placeholder="Your name" />
+            <Input label="Username" defaultValue="taken_handle" error="Already taken" />
+            <div className="span2">
+              <Input label="Email" type="email" placeholder="you@example.com" hint="For match alerts and results only." />
+            </div>
+            <Select label="Favourite group" options={[
+              {value:'a',label:'Group A'},{value:'b',label:'Group B'},
+              {value:'f',label:'Group F'},{value:'h',label:'Group H'}]} />
+            <Select label="Region" options={[
+              {value:'na',label:'North America'},{value:'eu',label:'Europe'},
+              {value:'sa',label:'South America'},{value:'as',label:'Asia'}]} />
+          </div>
+
+          <hr className="divider" />
+
+          <div className="toggles">
+            <ToggleRow title="Match alerts" desc="Get notified at kickoff and full time." checked={alerts} onChange={e=>setAlerts(e.target.checked)} />
+            <ToggleRow title="Public bracket" desc="Let others see your predictions." checked={pub} onChange={e=>setPub(e.target.checked)} />
+            <ToggleRow title="Pro insights" desc="Upgrade to unlock model predictions." checked={false} disabled />
+          </div>
+
+          <div className="footer">
+            <Button variant="ghost">Cancel</Button>
+            <Button variant="solid" iconRight={<I n="check" />}>Save profile</Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+</body>
+</html>

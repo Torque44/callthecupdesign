@@ -1,0 +1,168 @@
+<!-- @dsCard group="Mobile" viewport="900x940" name="Mobile app" subtitle="iOS app — today, bracket, leaderboard with bottom-tab nav" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MUNDIAL — Mobile</title>
+<link rel="stylesheet" href="../../styles.css" />
+<link rel="stylesheet" href="mobile.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="../_shared/shim.js"></script>
+<script src="../_shared/data.js"></script>
+<script src="ios-frame.jsx" type="text/babel"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { Tag, Button, TeamCrest } = window.MundialDesignSystem_26db81;
+const D = window.MUN_DATA, T = D.teams;
+const I = ({ n }) => <i data-lucide={n}></i>;
+
+function Head({ kick, title }) {
+  return (
+    <div className="m-head">
+      <div><div className="m-head__kick">{kick}</div><h1 className="m-head__title">{title}</h1></div>
+      <button className="m-bell"><I n="bell" /></button>
+    </div>
+  );
+}
+function MRow({ team, score, dim, showScore }) {
+  return (
+    <div className="m-row">
+      <div className="m-row__team"><TeamCrest code={team.code} color={team.color} size="sm" /><span className={'m-row__name' + (dim ? ' dim' : '')}>{team.name}</span></div>
+      {showScore ? <span className={'m-row__score' + (dim ? ' dim' : '')}>{score}</span> : null}
+    </div>
+  );
+}
+function MMatch({ f }) {
+  const showScore = f.status !== 'upcoming';
+  const win = showScore && f.home.score !== f.away.score ? (f.home.score > f.away.score ? 'h' : 'a') : null;
+  return (
+    <div className="m-match">
+      <div className="m-match__top">
+        <span className="m-match__meta">{f.meta.split(' · ')[0]}</span>
+        {f.status === 'live' ? <Tag variant="solid" color="var(--red-500)" dot>{f.minute}</Tag>
+          : f.status === 'ft' ? <Tag variant="outline">FT</Tag> : <Tag variant="soft">{f.time}</Tag>}
+      </div>
+      <MRow team={f.home} score={f.home.score} dim={win === 'a'} showScore={showScore} />
+      <MRow team={f.away} score={f.away.score} dim={win === 'h'} showScore={showScore} />
+    </div>
+  );
+}
+
+function TodayScreen() {
+  return (
+    <div className="m-scroll">
+      <Head kick="Matchday 52" title="Today" />
+      <div className="m-cta">
+        <div className="m-cta__halftone mun-halftone--light"></div>
+        <div className="m-cta__h">Your bracket<br/>is 67% locked</div>
+        <p className="m-cta__p">3 quarter-final picks left before kickoff.</p>
+        <Button variant="yellow" size="sm" iconRight={<I n="arrow-right" />}>Finish bracket</Button>
+      </div>
+      <div className="m-section-label">● Live now</div>
+      {D.fixtures.filter(f => f.status === 'live').map(f => <MMatch key={f.id} f={f} />)}
+      <div className="m-section-label">Upcoming</div>
+      {D.fixtures.filter(f => f.status === 'upcoming').map(f => <MMatch key={f.id} f={f} />)}
+    </div>
+  );
+}
+
+function BracketScreen() {
+  const [qf, setQf] = React.useState([null, null]);
+  const [sf, setSf] = React.useState(null);
+  const pairs = [[T.ARG, T.NED], [T.FRA, T.ENG]];
+  const Slot = ({ team, picked, dim, onClick }) => (
+    <button className={'m-bslot' + (picked ? ' picked' : '') + (dim ? ' dim' : '')} style={picked ? { '--pick': team.color } : null} onClick={onClick}>
+      <TeamCrest code={team.code} color={team.color} size="sm" />
+      <span className="m-bslot__name">{team.name}</span>
+      {picked && <span className="m-bslot__check">✓</span>}
+    </button>
+  );
+  const Node = ({ pair, winner, onPick }) => (
+    <div className="m-bnode">
+      {pair.map((tm, i) => tm
+        ? <Slot key={i} team={tm} picked={winner && winner.code === tm.code} dim={winner && winner.code !== tm.code} onClick={() => onPick(tm)} />
+        : <div key={i} className="m-bslot" style={{ color: 'var(--ink-300)' }}>—</div>)}
+    </div>
+  );
+  return (
+    <div className="m-scroll">
+      <Head kick="The prediction map" title="Bracket" />
+      <div className="m-section-label">Quarter-finals · tap to advance</div>
+      <div className="m-bracket">
+        <Node pair={pairs[0]} winner={qf[0]} onPick={(t) => { setQf([t, qf[1]]); setSf(null); }} />
+        <Node pair={pairs[1]} winner={qf[1]} onPick={(t) => { setQf([qf[0], t]); setSf(null); }} />
+      </div>
+      <div className="m-section-label">Semi-final</div>
+      <div className="m-bracket">
+        <Node pair={[qf[0], qf[1]]} winner={sf} onPick={(t) => setSf(t)} />
+      </div>
+      {sf && <div style={{ marginTop: 16, textAlign: 'center', fontFamily: 'var(--font-display)', fontWeight: 900, textTransform: 'uppercase', color: 'var(--ink-900)' }}>{sf.name} into the final →</div>}
+    </div>
+  );
+}
+
+function BoardScreen() {
+  const rows = [['1', 'Diego R.', '184'], ['2', 'Amara K.', '176'], ['3', 'You', '171', true], ['4', 'Sofia M.', '168'], ['5', 'Liang W.', '160']];
+  return (
+    <div className="m-scroll">
+      <Head kick="Global · 2.1M players" title="Leaderboard" />
+      <div className="m-lb">
+        {rows.map(([r, n, p, me]) => (
+          <div className={'m-lb__row' + (me ? ' me' : '')} key={r}>
+            <span className="m-lb__rank">{r}</span>
+            <TeamCrest code={n.slice(0, 2).toUpperCase()} color={me ? 'var(--violet-500)' : 'var(--ink-700)'} size="sm" />
+            <span className="m-lb__name">{n}</span>
+            <span className="m-lb__pts">{p}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const TABS = [
+  { id: 'today', icon: 'zap', label: 'Today' },
+  { id: 'bracket', icon: 'git-fork', label: 'Bracket' },
+  { id: 'board', icon: 'trophy', label: 'Board' },
+];
+
+function Phone() {
+  const [tab, setTab] = React.useState('today');
+  React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+  return (
+    <window.IOSDevice>
+      <div className="m-screen">
+        {tab === 'today' && <TodayScreen />}
+        {tab === 'bracket' && <BracketScreen />}
+        {tab === 'board' && <BoardScreen />}
+        <div className="m-tabbar">
+          {TABS.map(t => (
+            <button key={t.id} className={'m-tab' + (tab === t.id ? ' is-active' : '')} onClick={() => setTab(t.id)}>
+              <I n={t.icon} /><span>{t.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </window.IOSDevice>
+  );
+}
+
+function App() {
+  return (
+    <div className="m-stage">
+      <div className="m-stage__bg mun-halftone--light"></div>
+      <div style={{ position: 'relative' }}><Phone /></div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

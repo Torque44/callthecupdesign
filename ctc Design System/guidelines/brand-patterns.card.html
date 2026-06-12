@@ -1,0 +1,20 @@
+<!-- @dsCard group="Brand" viewport="700x170" name="Texture motifs" subtitle="Halftone · stitch · pitch grid · spectrum rule" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface-card); display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-content: start; }
+  .tile { height: 110px; border: var(--bw-rule) solid var(--border-ink); border-radius: var(--radius-md); overflow: hidden; position: relative; }
+  .pat { position: absolute; inset: 0; }
+  .lab { position: absolute; left: 8px; bottom: 8px; font-family: var(--font-mono); font-size: 10px; background: var(--ink-900); color: #fff; padding: 3px 7px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <div class="tile" style="background:var(--ink-900)"><div class="pat mun-halftone--light"></div><span class="lab">halftone</span></div>
+  <div class="tile" style="background:var(--cyan-500)"><div class="pat mun-stitch"></div><span class="lab">stitch</span></div>
+  <div class="tile" style="background:var(--green-600)"><div class="pat mun-pitch-grid"></div><span class="lab">pitch grid</span></div>
+  <div class="tile" style="background:var(--red-500)"><div class="pat mun-dotgrid"></div><span class="lab">dotgrid</span></div>
+</body>
+</html>

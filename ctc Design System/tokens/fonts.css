@@ -1,0 +1,11 @@
+/* ============================================================
+   MUNDIAL — Webfonts (Google Fonts)
+   Display: Archivo (athletic grotesk, heavy weights for poster masthead)
+   Body/UI: Hanken Grotesk (clean geometric-humanist, neutral)
+   Data:    Space Mono (scoreboard labels, timestamps, codes)
+
+   NOTE: Loaded from the Google Fonts CDN. For self-hosting,
+   replace these @import / src URLs with local binaries.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');

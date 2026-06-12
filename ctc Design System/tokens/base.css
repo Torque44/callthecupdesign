@@ -1,0 +1,76 @@
+/* ============================================================
+   MUNDIAL — Base layer
+   Light reset + element defaults wired to tokens.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: var(--lh-body);
+  color: var(--text-default);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-tight);
+  margin: 0 0 0.4em;
+  font-weight: var(--fw-extrabold);
+}
+h1 { font-size: var(--text-h1-size); line-height: var(--lh-snug); letter-spacing: var(--ls-tighter); }
+h2 { font-size: var(--text-h2-size); }
+h3 { font-size: var(--text-h3-size); }
+h4 { font-size: var(--text-h4-size); }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+a { color: var(--text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+strong, b { font-weight: var(--fw-bold); }
+
+small { font-size: var(--text-small-size); }
+
+code, kbd, samp { font-family: var(--font-mono); }
+
+::selection { background: var(--yellow-500); color: var(--ink-900); }
+
+button { font-family: inherit; }
+
+hr { border: none; border-top: var(--bw-rule) solid var(--border-subtle); margin: var(--space-6) 0; }
+
+img { max-width: 100%; display: block; }
+
+/* --- Utility text roles --- */
+.mun-kicker {
+  font-family: var(--kicker-font);
+  font-size: var(--kicker-size);
+  letter-spacing: var(--kicker-spacing);
+  font-weight: var(--kicker-weight);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.mun-masthead {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  font-size: var(--text-masthead-size);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tighter);
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+.mun-score {
+  font-family: var(--score-font);
+  font-weight: var(--score-weight);
+  font-feature-settings: var(--score-feature);
+  font-variant-numeric: tabular-nums lining-nums;
+}
